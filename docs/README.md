@@ -6,6 +6,8 @@ any API keys needed.
 | Module | Doc |
 | --- | --- |
 | `individual/username` — Username Recon | [individual-username.md](individual-username.md) |
+| `corporate/cnpj` — CNPJ Corporate (BR) | [corporate-cnpj.md](corporate-cnpj.md) |
+| `corporate/identity` — Corporate Identity | [corporate-identity.md](corporate-identity.md) |
 | `network/ip` — IP Geolocation & ASN | [network-ip.md](network-ip.md) |
 | `network/shodan` — Shodan Host Recon | [network-shodan.md](network-shodan.md) |
 
