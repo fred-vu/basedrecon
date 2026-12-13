@@ -6,7 +6,7 @@ module BasedRecon
 
     MODULES = {
       "individual/username"  => { class_name: "UsernameFinder",     prompt: "target username",                           desc: "Searches for a username across 70+ main social networks" },
-      "individual/email"     => { class_name: "EmailFootprint",     prompt: "target email",                              desc: "Checks data breaches, Gravatar, GitHub, and PGP keys" },
+      "individual/email"     => { class_name: "EmailFootprint",     prompt: "target email",                              desc: "Checks MX records, holehe account hits, GitHub commits, and data breaches" },
       "individual/phone"     => { class_name: "PhoneLookup",        prompt: "phone number (e.g. +5511999999999)",        desc: "Extracts carrier, burner risk, spam DBs, and deep dorks" },
       "individual/github"    => { class_name: "Github",             prompt: "target GitHub username",                    desc: "Extracts real author names and hidden emails from push events" },
       "corporate/cnpj"       => { class_name: "CNPJRecon",          prompt: "target CNPJ",                               desc: "Retrieves partners (QSA), share capital, and federal status" },
