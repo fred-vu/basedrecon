@@ -34,7 +34,6 @@ The Massive Complete Recon module orchestrates multiple reconnaissance operation
 </p>
 
 ## Module Showcase
-
 <table align="center">
   <tr>
     <td align="center" width="50%">
@@ -61,12 +60,14 @@ The Massive Complete Recon module orchestrates multiple reconnaissance operation
     </td>
   </tr>
   <tr>
-    <td align="center" colspan="2">
-      <img src="images/example07.png" alt="Recon Module" width="50%">
+    <td align="center" width="50%">
+      <img src="images/example07.png" alt="Recon Module" width="100%">
+    </td>
+    <td align="center" width="50%">
+      <img src="images/example08.png" alt="Recon Module" width="100%">
     </td>
   </tr>
 </table>
-
 ---
 
 ## Installation & Dependencies
