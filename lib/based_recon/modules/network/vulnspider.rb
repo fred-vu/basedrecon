@@ -1,9 +1,14 @@
+# frozen_string_literal: true
+
+require_relative "../../../ui_format"
 require "net/http"
 require "uri"
 require "openssl"
 require "json"
 
 class VulnSpider
+  include UiFormat
+
   SNIPER_PROBES = [
     { path: "/.env",                    name: "Environment File (.env)",       match: /DB_|APP_|SECRET|KEY|PASSWORD/i, severity: "CRITICAL" },
     { path: "/.git/HEAD",               name: "Exposed Git Repository",        match: /ref:\s+refs\/heads\//i,         severity: "CRITICAL" },
@@ -25,31 +30,36 @@ class VulnSpider
   end
 
   def run
-    puts "\n\e[4;34m[RAPID VULN MODE]\033[0m Launching targeted exposure & CVE checks on #{@host}...\e[0m"
+    puts "\n\e[4;34m[RAPID VULN MODE]\e[0m Launching targeted exposure & CVE checks on \e[1m#{@host}\e[0m..."
+    puts hint("Runs quick HTTP fingerprinting, sensitive path checks, and CORS validation before infrastructure pivoting.")
 
     check_server_cves
     run_exposure_probes
     check_cors_misconfig
+    prompt_shodan_pivot(@host)
   end
 
   private
+
   def check_server_cves
     puts "\n\e[4;37m[1/3] - SOFTWARE FINGERPRINT & CVE LOOKUP\e[0m"
+    puts hint("Inspects response headers for server/framework versions and queries known CVEs.")
+
     res = http_get("/")
-    return puts "\e[31m[-]\e[0m Host unreachable over HTTPS." unless res
+    return puts "\e[31m[-]#{RESET} #{critical_badge('HOST UNREACHABLE')} Target did not respond over HTTPS." unless res
 
     server = res["server"].to_s.strip
     powered = res["x-powered-by"].to_s.strip
 
-    puts "\e[92m[+]\e[0m Server Header   : #{server.empty? ? 'Hidden' : server}"
-    puts "\e[92m[+]\e[0m X-Powered-By    : #{powered.empty? ? 'Hidden' : powered}"
+    puts "#{GREEN}[+]#{RESET} Server Header   : #{server.empty? ? 'Hidden' : server}"
+    puts "#{GREEN}[+]#{RESET} X-Powered-By    : #{powered.empty? ? 'Hidden' : powered}"
 
     [server, powered].each do |banner|
       next unless banner =~ %r{([a-zA-Z\-]+)/(\d+\.\d+(?:\.\d+)?)}
 
       product = Regexp.last_match(1).downcase
       version = Regexp.last_match(2)
-      puts "\e[93m[*]\e[0m Detected Version: \e[96m#{product} #{version}\e[0m -> Querying CVE database..."
+      puts "#{YELLOW}[*]#{RESET} Detected Version: #{CYAN}#{product} #{version}#{RESET} -> Querying CVE database..."
       query_cves(product, version)
     end
   end
@@ -63,19 +73,22 @@ class VulnSpider
     results = data.is_a?(Hash) ? Array(data["results"]) : Array(data)
 
     if results.empty?
-      puts "    \e[92m-> No direct CVEs listed in CIRCL feed for #{product} #{version}.\e[0m"
+      puts "    #{GREEN}-> No direct CVEs listed in CIRCL feed for #{product} #{version}.#{RESET}"
     else
       results.first(5).each do |cve|
         id = cve["id"] || cve["cveMetadata"]&.dig("cveId")
-        puts "    \e[91m[!] #{id}\e[0m" if id
+        puts "    \e[31m[!]#{RESET} #{critical_badge(id)}" if id
       end
+      puts hint("Verify whether the exposed version matches a vulnerable build or patch backport.")
     end
   rescue StandardError
-    puts "    \e[90m-> Passive CVE lookup skipped (timeout).\e[0m"
+    puts "    #{DIM}-> Passive CVE lookup skipped (timeout).#{RESET}"
   end
 
   def run_exposure_probes
     puts "\n\e[4;37m[2/3] - CRITICAL FILE & ENDPOINT EXPOSURE\e[0m"
+    puts hint("Checks common config files, backups, debug endpoints, and security disclosures.")
+
     i = 0
     mutex = Mutex.new
     threads = SNIPER_PROBES.map do |probe|
@@ -84,19 +97,25 @@ class VulnSpider
         next unless res && res.code == "200" && res.body.to_s.match?(probe[:match])
 
         mutex.synchronize do
-          i = i + 1
-          color = probe[:severity] == "CRITICAL" ? "\e[91m" : "\e[93m"
-          puts "#{color}[!] [#{probe[:severity]}] #{probe[:name].ljust(28)}:\e[0m #{@base_url}#{probe[:path]}"
+          i += 1
+          if probe[:severity] == "CRITICAL"
+            puts "\e[31m[!]#{RESET} #{critical_badge("[#{probe[:severity]}] #{probe[:name]}")} : #{@base_url}#{probe[:path]}"
+          else
+            color = probe[:severity] == "HIGH" ? "\e[91m" : YELLOW
+            puts "#{color}[!] [#{probe[:severity]}] #{probe[:name].ljust(28)}:#{RESET} #{@base_url}#{probe[:path]}"
+          end
         end
       end
     end
 
     threads.each(&:join)
-    puts "\e[92m[+]\e[0m Clean surface: No exposed .env, .git, or backup files found." if i.zero?
+    puts "#{GREEN}[+]#{RESET} Clean surface: No exposed .env, .git, or backup files found." if i.zero?
   end
 
   def check_cors_misconfig
     puts "\n\e[4;37m[3/3] - CORS MISCONFIGURATION CHECK\e[0m"
+    puts hint("Tests how the target responds to a cross-origin request with an untrusted Origin header.")
+
     evil_origin = "https://evil-attacker.com"
     res = http_get("/", { "Origin" => evil_origin })
     return unless res
@@ -105,12 +124,47 @@ class VulnSpider
     acac = res["access-control-allow-credentials"]
 
     if action == evil_origin && acac == "true"
-      puts "\e[91m[!] CRITICAL CORS VULN :\e[0m Server reflects arbitrary Origin with Credentials=true!"
+      puts "\e[31m[!]#{RESET} #{critical_badge('CRITICAL CORS VULN')} Server reflects arbitrary Origin with Credentials=true!"
     elsif action == "*"
-      puts "\e[93m[!] PERMISSIVE CORS    :\e[0m Access-Control-Allow-Origin is set to wildcard (*)"
+      puts "#{YELLOW}[!] PERMISSIVE CORS    :#{RESET} Access-Control-Allow-Origin is set to wildcard (*)"
+      puts hint("Wildcard CORS allows any origin to read public responses; ensure no sensitive data or auth relies on it.")
     else
-      puts "\e[92m[+]\e[0m CORS Policy     : Secure (No arbitrary origin reflection)"
+      puts "#{GREEN}[+]#{RESET} CORS Policy     : Secure (No arbitrary origin reflection)"
     end
+  end
+
+  def prompt_shodan_pivot(host)
+    return unless interactive_input?
+    return if host.to_s.strip.empty?
+
+    puts "\n#{CYAN}[?]#{RESET} Next-step infrastructure pivot for \e[97m#{host}#{RESET}:"
+    puts hint("Correlates web findings with open ports, banners, CPEs, and InternetDB CVEs (PaaS/CDN IPs may belong to the edge provider).")
+    print "#{YELLOW}[>]#{RESET} Pivot to ShodanHost (\e[97m#{host}#{RESET})? [y/N]: "
+    $stdout.flush
+
+    answer = $stdin.gets&.strip&.downcase
+    return unless %w[y yes s sim].include?(answer)
+
+    unless Object.const_defined?("ShodanHost")
+      puts "#{YELLOW}[!]#{RESET} #{critical_badge('SHODANHOST NOT LOADED')}"
+      return
+    end
+
+    puts "\n#{GREEN}[*]#{RESET} Pivoting to ShodanHost for: \e[1m#{host}#{RESET}\n"
+    ShodanHost.new(host).run
+    pivot_divider
+  rescue StandardError => error
+    puts "\e[31m[-]#{RESET} #{critical_badge('PIVOT FAILED')} (ShodanHost -> #{host}): #{error.message}"
+    pivot_divider
+  end
+
+  def interactive_input?
+    return false if $stdin.nil? || $stdin.closed?
+    return true if $stdin.tty?
+
+    $stdin == STDIN && !$stdin.eof?
+  rescue IOError
+    return false
   end
 
   def http_get(path, extra_headers = {})
@@ -120,6 +174,6 @@ class VulnSpider
       http.request(Net::HTTP::Get.new(uri.request_uri, headers))
     end
   rescue StandardError
-   return nil
+    return nil
   end
 end
