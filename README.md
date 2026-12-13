@@ -206,7 +206,22 @@ BasedRecon
 git clone [https://github.com/iblamemateus/basedrecon.git](https://github.com/iblamemateus/basedrecon.git)
 cd basedrecon
 ruby install.rb (for automatic install)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
++                                                                      +
++  BasedRecon Install Dependencies                                     +
++  Operational System: Windows                                         +
++  Checking and installing missing dependencies.                       +
++  Recommended Linux distributions:                                    +
++      - Kali Linux                                                    +
++      - Parrot Security OS                                            +
++      - BlackArch Linux                                               +
++      - Ubuntu                                                        +
++                                                                      +
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[*] Checking Ruby dependencies...
 ```
+
 
 ---
 
