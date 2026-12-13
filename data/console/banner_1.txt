@@ -19,6 +19,3 @@
                 <KKKKKKKKkr,                       ,rSKKKKKKKK<
                 -"v]qj;-                             -;jq]v"- 
                 
-                [        BASEDRECON CONSOLE                               ]
-        + -- --=[ 16 OSINT/Forensic Modules Loaded                        ]=-- -- +
-               =[ Project URL https://github.com/iblamemateus/basedrecon  ]=

@@ -2,6 +2,8 @@
 
 module BasedRecon
   class Console
+    CONSOLE_BANNER_DIR = File.expand_path("../../data/console", __dir__)
+
     MODULES = {
       "individual/username"  => { class_name: "UsernameFinder",     prompt: "target username",                           desc: "Searches for a username across 70+ main social networks" },
       "individual/email"     => { class_name: "EmailFootprint",     prompt: "target email",                              desc: "Checks data breaches, Gravatar, GitHub, and PGP keys" },
@@ -13,7 +15,7 @@ module BasedRecon
       "corporate/dork"       => { class_name: "DorksTemplates",     prompt: "target domain (e.g. company.com)",          desc: "Interactive TTY selector for organization search dorks (docs, configs, logins, subdomains)" },
       "corporate/massive"    => { class_name: "MassiveRecon",       prompt: "target domain (e.g. company.com)",          desc: "[\e[4;33mAUTO\e[0m\e[37m] Full OSINT pipeline + Live Local HTML Report Server" },
       "network/domain"       => { class_name: "DomainRecon",        prompt: "target domain (e.g. company.com)",          desc: "Maps DNS records (A, MX, NS, SPF/TXT) and subdomains" },
-      "network/shodan"       => { class_name: "ShodanHost",         prompt: "target IP or host",                         desc: "Enumerates open ports, services, CVEs, and Nmap Active Scan" },
+      "network/shodan"       => { class_name: "ShodanHost",         prompt: "target IP or host",                         desc: "Enumerates open ports, services, CPEs, and Nmap Active Scan" },
       "network/web"          => { class_name: "WebInspector",       prompt: "target domain or host",                     desc: "[\e[92mACTIVE\e[0m\e[37m] CMS & WAF/CDN detection, and OWASP headers" },
       "network/ip"           => { class_name: "IPGeolocate",        prompt: "target IP",                                 desc: "Extracts physical coordinates, ISP, and BGP ASN details" },
       "network/bssid"        => { class_name: "BssidTracker",       prompt: "target BSSID (e.g. 00:11:22:33:44:55)",     desc: "Identifies hardware vendor (OUI) and MAC address properties from a BSSID" },
@@ -22,6 +24,7 @@ module BasedRecon
     }.freeze
 
     EXTERNAL_TOOLS = %w[holehe nmap exiftool python3 python].freeze
+
     def self.start
       new.start
     end
@@ -30,12 +33,13 @@ module BasedRecon
       @current_name = nil
       @current_mod  = nil
       @target       = nil
+      @banner_index = nil
     end
 
     def start
       boot_animation
       Core.clear_screen
-      Core.display_banner("console")
+      display_random_console_banner(reroll: true)
       puts "\n\e[90m[*] Console mode. Type 'help' for commands or 'run menu' for the visual HUD.\e[0m\n\n"
 
       loop do
@@ -49,7 +53,7 @@ module BasedRecon
 
           case cmd.downcase
           when "banner", "template"
-            Core.display_banner("console")
+            display_random_console_banner(reroll: true)
           when "help"
             show_help
           when "modules", "show"
@@ -58,7 +62,7 @@ module BasedRecon
             select_module(arg)
           when "set"
             set_target(arg)
-          when "options"
+          when "options", "show options"
             show_options
           when "run", "exploit"
             arg&.downcase == "menu" ? open_menu : run_module
@@ -82,6 +86,36 @@ module BasedRecon
     end
 
     private
+
+    def display_random_console_banner(reroll: true)
+      @banner_index = rand(1..3) if reroll || @banner_index.nil?
+      path = File.join(CONSOLE_BANNER_DIR, "banner_#{@banner_index}.txt")
+
+      unless File.exist?(path)
+        puts "\e[33m[!]\e[0m Console banner not found at: #{path}"
+        return
+      end
+
+      lines = File.readlines(path, chomp: true, encoding: "UTF-8").map { |l| l.gsub(/\e\[[0-9;]*m/, "") }
+      art_lines = lines.take_while { |l| !l.match?(/\[\s*basedrecon\s+console\s*\]/i) }
+
+      art_lines.each_with_index do |line, line_idx|
+        case @banner_index
+        when 1 then puts "\e[92m#{line}\e[0m"
+        when 2 then puts "\e[92m#{line}\e[0m"
+        when 3 then puts "\e[92m#{line}\e[0m"
+        end
+      end
+      puts ""
+      puts console_footer
+    end
+    def console_footer
+      <<~EOF
+        \e[97m                [                 \e[93mBASEDRECON CONSOLE\e[97m                        ]\e[0m
+        \e[97m        + -- --=[\e[0m   \e[4;97m16 OSINT/Forensic Modules Loaded\e[0m\e[97m                        ]=-- -- +\e[0m
+        \e[97m               =[\e[0m   \e[4;97mProject URL https://github.com/iblamemateus/basedrecon\e[0m\e[97m  ]=\e[0m
+      EOF
+    end
 
     def prompt_text
       return "\e[4;92mbasedrecon\e[0m > " unless @current_name
@@ -234,7 +268,7 @@ module BasedRecon
           use <module>         Load a module (e.g. use individual/github)
           set TARGET <value>   Set the target (kept when switching modules)
           options              Show current module, TARGET, and expected format
-          run                  Execute the loaded module
+          run / exploit        Execute the loaded module
           run menu             Open the visual HUD menu
           back / clear / exit  Unload module, clear screen, or quit
 

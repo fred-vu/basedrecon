@@ -11,3 +11,4 @@ gem 'phonelib', '>= 0.11.0'
 gem "puma"
 gem "rack"
 gem "rexml"
+gem 'lolcat', '>= 100.0.1'

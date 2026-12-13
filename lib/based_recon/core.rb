@@ -2,6 +2,7 @@
 
 require "tty-prompt"
 require "socket"
+require "etc"
 
 Dir.glob(File.join(__dir__, "modules", "**", "*.rb")).sort.each do |file|
   require file
@@ -9,12 +10,14 @@ end
 
 module BasedRecon
   class Core
-    GREENS = [ 34, 40, 46, 46, 46, 46, 46,
-               120, 157, 157, 46, 40, 34, 40, 46, 46, 46,  
-               120, 157, 157, 46 ].freeze
-    DATA_DIR = File.expand_path("../../data", __dir__)
+    GREENS = [
+      34, 40, 46, 46, 46, 46, 46,
+      120, 157, 157, 46, 40, 34, 40, 46, 46, 46,
+      120, 157, 157, 46
+    ].freeze
+    DATA_DIR       = File.expand_path("../../data", __dir__)
     DEFAULT_BANNER = File.join(DATA_DIR, "banner.txt")
-    MIN_BOX_WIDTH = 90
+    MIN_BOX_WIDTH  = 90
 
     OPTIONS = [
       {
@@ -145,7 +148,8 @@ module BasedRecon
           class_name: "ApiKeyManager",
           prompt: nil
         }
-      } ].freeze
+      }
+    ].freeze
 
     PROMPT = TTY::Prompt.new(
       active_color: :green,
@@ -157,14 +161,22 @@ module BasedRecon
       loop do
         clear_screen
         display_banner("main")
-        display_hud("Modular OSINT Framework v1.0.0-dev")
+        display_hud("Modular OSINT Toolkit v1.0.2")
         puts ""
-        render_menu_box("MAIN MENU // BASEDRECON", OPTIONS, exit_key: "0", exit_title: "Exit", exit_desc: "Exit from BasedRecon to your terminal")
+        render_menu_box(
+          "MAIN MENU // BASEDRECON",
+          OPTIONS,
+          exit_key: "0",
+          exit_title: "Exit",
+          exit_desc: "Exit from BasedRecon to your terminal"
+        )
+        puts "\e[90m  Tip: select [1-5], type 'console' for interactive mode, or [0] to exit.\e[0m"
 
         begin
           input = ask_option("main")
           if %w[console --c -c --console].include?(input)
             Console.start
+            next
           elsif input == "0"
             puts "\n\e[92m[*] Exiting BasedRecon...\e[0m"
             break
@@ -240,11 +252,11 @@ module BasedRecon
         else
           class_.new.run
         end
-        rescue NameError
-          puts "\e[31m[-] Module class '#{mod_config[:class_name]}' is not available yet.\e[0m"
-        rescue StandardError => error
-          puts "\e[31m[-] Module error: #{error.message}\e[0m"
-        ensure
+      rescue NameError
+        puts "\e[31m[-] Module class '#{mod_config[:class_name]}' is not available yet.\e[0m"
+      rescue StandardError => error
+        puts "\e[31m[-] Module error: #{error.message}\e[0m"
+      ensure
         pause_screen
       end
 
@@ -253,12 +265,20 @@ module BasedRecon
         PROMPT.ask(label) { |q| q.modify(:strip) }.to_s
       end
 
-      def display_hud(engine_label)
-        machine  = Socket.gethostname
-        local_ip = detect_local_ip
-        now = Time.now.strftime("%d/%m/%Y %H:%M:%S")
+      def detect_operator
+        raw = ENV["USER"] || ENV["USERNAME"] || (Etc.getlogin rescue nil) || "operator"
+        clean = raw.to_s.strip
+        clean = "operator" if clean.empty?
+        clean.length > 14 ? "#{clean[0, 11]}..." : clean
+      end
 
-        line1 = "\e[90mOPERATOR :\e[0m \e[97mUnknown...\e[0m " \
+      def display_hud(engine_label)
+        operator = detect_operator
+        machine  = Socket.gethostname.to_s[0, 16]
+        local_ip = detect_local_ip
+        now      = Time.now.strftime("%d/%m/%Y %H:%M:%S")
+
+        line1 = "\e[90mOPERATOR :\e[0m \e[97m#{operator.ljust(14)}\e[0m " \
                 "\e[90mHOST   :\e[0m \e[97m#{machine.ljust(16)}\e[0m " \
                 "\e[90mLOCAL IP :\e[0m \e[97m#{local_ip}\e[0m"
 
@@ -277,7 +297,7 @@ module BasedRecon
         title_col = [items.map { |i| i[:title].length }.max.to_i, exit_title.length, 24].max + 2
 
         rows = items.map.with_index(1) do |item, idx|
-          "\e[92m[#{idx}]\e[0m \e[97m#{item[:title].ljust(title_col)}\e[0m \e[90m-\e[0m \e[37m#{item[:desc]}\e[0m"
+          "\e[92m[\e[97m#{idx}\e[92m]\e[0m \e[97m#{item[:title].ljust(title_col)}\e[0m \e[90m-\e[0m \e[97m#{item[:desc]}\e[0m"
         end
 
         rows << "\e[91m[#{exit_key}]\e[0m \e[90m#{exit_title.ljust(title_col)} - #{exit_desc}\e[0m"
@@ -293,18 +313,18 @@ module BasedRecon
 
       def box_row(content, width)
         pad = [width - visible_length(content), 0].max
-        return "\e[90m│\e[0m #{content}#{' ' * pad} \e[90m│\e[0m"
+        "\e[90m│\e[0m #{content}#{' ' * pad} \e[90m│\e[0m"
       end
 
       def visible_length(str)
-        return str.gsub(/\e\[[0-9;]*m/, "").length
+        str.gsub(/\e\[[0-9;]*m/, "").length
       end
 
       def detect_local_ip
         addr = Socket.ip_address_list.find { |a| a.ipv4? && !a.ipv4_loopback? }
-        return addr ? addr.ip_address : "127.0.0.1"
+        addr ? addr.ip_address : "127.0.0.1"
       rescue StandardError
-        return "127.0.0.1"
+        "127.0.0.1"
       end
 
       def clear_screen
@@ -326,11 +346,15 @@ module BasedRecon
           max_len = [art_lines.map(&:length).max.to_i, 1].max
 
           lines.each do |line|
-            next puts("\e[97m#{line}\e[0m") if line.include?("=[")
+            if line.include?("=[")
+              puts "\e[97m#{line.strip.center(MIN_BOX_WIDTH + 4)}\e[0m"
+              next
+            end
 
             puts line.chars.map.with_index { |c, i|
               color = GREENS[[i * GREENS.size / max_len, GREENS.size - 1].min]
-              "\e[38;5;#{color}m#{c}" }.join + "\e[0m"
+              "\e[38;5;#{color}m#{c}"
+            }.join + "\e[0m"
           end
         else
           puts "\e[92m#{File.read(banner_file, encoding: 'UTF-8')}\e[0m"

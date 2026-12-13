@@ -1,11 +1,11 @@
 <div align="center">
   <img src="basedrecon_logo.png" alt="BasedRecon Logo" width="420" />
 
-  <h3>Modular OSINT, Attack Surface Mapping & Digital Forensics Framework</h3>
+  <h3>Modular OSINT Toolkit, Attack Surface Mapping & Digital Forensics Suite</h3>
 
   <p>
     <img src="https://img.shields.io/badge/Ruby-3.x-CC342D?style=flat-square&logo=ruby&logoColor=white" alt="Ruby" />
-    <img src="https://img.shields.io/badge/Version-1.0.0-00C853?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/Version-1.0.2-00C853?style=flat-square" alt="Version" />
     <img src="https://img.shields.io/badge/Modules-16%20OSINT%20%2F%20Forensics-1F2937?style=flat-square" alt="Modules" />
     <img src="https://img.shields.io/badge/Interface-Visual%20HUD%20%2B%20BSRConsole-00C853?style=flat-square" alt="Interface" />
   </p>
@@ -21,7 +21,7 @@
 
 ## Overview
 
-**BasedRecon** is a Ruby-based OSINT and attack surface reconnaissance framework built for Red Teamers, threat analysts, and security researchers. Designed around a lightweight CLI architecture, it combines **16 specialized modules** across individual intelligence, corporate reconnaissance, network/infrastructure discovery, web inspection, and file metadata forensics.
+**BasedRecon** is a Ruby-based OSINT toolkit for attack surface mapping and digital forensics, built for Red Teamers, threat analysts, and security researchers. Designed around a lightweight CLI architecture, it combines **16 specialized modules** across individual intelligence, corporate reconnaissance, network/infrastructure discovery, web inspection, and file metadata forensics.
 
 It can be operated via a structured **Visual HUD Menu** (default) or switched on the fly to **BSRConsole**, an interactive Metasploit-style shell. Rather than relying on a single reconnaissance technique, BasedRecon combines multiple intelligence sources, public databases, search engines, DNS records, and technical inspection modules to build a broader picture of its targets.
 
@@ -33,7 +33,7 @@ The Massive Complete Recon module orchestrates multiple reconnaissance operation
   <img src="images/report.png" alt="BasedRecon HTML Report" width="100%">
 </p>
 
-## CLI & Module Showcase
+## Module Showcase
 
 <table align="center">
   <tr>
@@ -41,57 +41,89 @@ The Massive Complete Recon module orchestrates multiple reconnaissance operation
       <img src="images/example01.png" alt="Individual OSINT" width="100%">
     </td>
     <td align="center" width="50%">
-      <img src="images/console.png" alt="Console" width="100%">
+      <img src="images/example02.png" alt="Corporate Recon" width="100%">
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <img src="images/example02.png" alt="Corporate Recon" width="100%">
-    </td>
     <td align="center" width="50%">
       <img src="images/example03.png" alt="Network Recon" width="100%">
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <img src="images/example04.png" alt="Recon Module" width="100%">
     </td>
-    <td align="center" width="50%">
-      <img src="images/example05.png" alt="Recon Module" width="100%">
-    </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="images/example06.png" alt="Recon Module" width="100%">
+      <img src="images/example05.png" alt="Recon Module" width="100%">
     </td>
     <td align="center" width="50%">
-      <img src="images/example07.png" alt="Recon Module" width="100%">
+      <img src="images/example06.png" alt="Recon Module" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="images/example07.png" alt="Recon Module" width="50%">
     </td>
   </tr>
 </table>
+
 ---
 
 ## Installation & Dependencies
 
 ### Core Requirements
+
 * **Ruby** `>= 3.0`
 * **Bundler** (`gem install bundler`)
+* **Linux, macOS, or Windows** environment
+* **Internet connection** for the online reconnaissance modules
 
-### Recommended External Dependencies
+### Setup
+
+```bash
+git clone https://github.com/iblamemateus/basedrecon.git
+cd basedrecon
+ruby install.rb
+```
+
+```text
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
++                                                                      +
++  BasedRecon Install Dependencies                                     +
++  Operational System: Windows                                         +
++  Checking and installing missing dependencies.                       +
++  Recommended Linux distributions:                                    +
++      - Kali Linux                                                    +
++      - Parrot Security OS                                            +
++      - BlackArch Linux                                               +
++      - Ubuntu                                                        +
++                                                                      +
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[*] Checking Ruby dependencies...
+```
+
+### External Dependencies
+
 BasedRecon runs out of the box for most passive OSINT checks, but installing the tools below unlocks full forensics and active reconnaissance capabilities:
 
 | Dependency | Purpose |
 | :--- | :--- |
 | **`exiftool`** | Required by the **File Metadata** forensics module (`forensics/metadata`) to extract EXIF, author, device, and GPS data |
 | **`nmap`** | Enables optional active port & service scanning hooks inside **Shodan Host Recon** (`network/shodan`) |
-| **`holehe`** | To check whether an email address is registered on more than 120 websites and online services, without sending notifications to the target email address (`individual/email`)
-| **Notice** | The "install.rb" installation file installs the dependencies by default. However, in the event of any discrepancies, manual installation is required (not mandatory, but recommended). |
+| **`holehe`** | Checks whether an email address is registered on more than 120 websites and online services, without sending notifications to the target email address (`individual/email`) |
+| **Notice** | The `install.rb` installation file installs the dependencies by default. However, in the event of any discrepancies, manual installation is required (not mandatory, but recommended). |
 
 Quick install for external tools:
+
 * **Debian / Ubuntu / Kali:** `sudo apt update && sudo apt install -y libimage-exiftool-perl nmap`
 * **Arch Linux:** `sudo pacman -S perl-image-exiftool nmap`
 * **macOS (Homebrew):** `brew install exiftool nmap`
 * **Windows (Winget):** `winget install OliverBetz.ExifTool Insecure.Nmap`
+
+---
+
+## Modules
 
 ### 1. Individual & Identity OSINT
 
@@ -99,10 +131,10 @@ Tools for discovering publicly available information associated with individuals
 
 | Module | Description |
 | :--- | :--- |
-| **Username Recon** | Searches across 70+ major social networks and online platforms to identify profiles associated with a username. |
+| **Username Recon** | Searches across 70+ major social networks and online platforms to identify profiles associated with a username. On a hit, offers interactive `y/N` pivoting into **GitHub Leaker** and **Email Footprint** to keep digging from the same identity. |
 | **Email Footprint** | Checks known data breaches with Password Level, Gravatar profiles, GitHub associations, and public PGP keyservers. |
 | **Phone Lookup** | Extracts carrier and regional information, evaluates VoIP/burner indicators, checks public spam databases, and generates targeted Google Dorks. |
-| **GitHub Leaker** | Analyzes public GitHub push events to extract commit author identities and email addresses from commit metadata. |
+| **GitHub Leaker** | Analyzes public GitHub push events to extract commit author identities and email addresses from commit metadata, with `y/N` pivoting into **Email Footprint** when an address surfaces. |
 
 ### 2. Corporate & Brand Intelligence
 
@@ -114,7 +146,7 @@ Corporate reconnaissance focused on organizational identity, infrastructure disc
 | **Corporate Identity** | Retrieves official RDAP registration information and analyzes DMARC policies to assess email authentication configurations. |
 | **Admin Panel Search** | Searches websites for administrative interfaces using two built-in wordlists: Quick and Complete. |
 | **ORG Dorks Generator** | Interactive TTY-based Google Dorks generator with specialized queries for public documents, configuration files, authentication portals, API documentation, directory listings, and more. |
-| **CMS & WAF Technology Inspector** | Identifies CMS technologies, WAF/CDN signatures, and missing OWASP-related HTTP security headers. |
+| **CMS & WAF Technology Inspector** | Identifies CMS technologies, WAF/CDN signatures, and missing OWASP-related HTTP security headers, with `y/N` pivoting into **Fast Web Vuln Scanner**. |
 | **Massive Complete Recon** | Automated reconnaissance pipeline combining multiple OSINT and infrastructure checks, with a local Puma-powered HTML report server. |
 
 ### 3. Network & Infrastructure Reconnaissance
@@ -123,11 +155,11 @@ Network discovery and infrastructure intelligence for mapping domains, identifyi
 
 | Module | Description |
 | :--- | :--- |
-| **Domain & Subdomains** | Maps DNS records (A, MX, NS, TXT/SPF) and performs passive subdomain discovery through Certificate Transparency and external discovery sources. |
+| **Domain & Subdomains** | Maps DNS records (A, MX, NS, TXT/SPF) and performs passive subdomain discovery through Certificate Transparency and external discovery sources. When multiple targets surface, you select one across the main domain and the discovered subdomains, then pivot with `y/N` prompts into **CMS & WAF Technology Inspector**, **Fast Web Vuln Scanner**, and **Shodan Host Recon**. |
 | **Shodan Host Recon** | Enumerates open ports, identifies services and CPEs, checks vulnerability references through Shodan InternetDB, and provides an optional active Nmap scanning workflow. |
 | **IP Geolocation & ASN** | Retrieves IP geolocation information, ISP details, geographical coordinates, and BGP ASN information. |
 | **BSSID / MAC Inspector** | Analyzes BSSID/MAC addresses to identify hardware manufacturers through OUI lookup and inspect address properties. |
-| **Fast Web Vuln Scanner** | Performs fast CVE lookups and checks for potential CORS misconfigurations and exposure of critical web resources. |
+| **Fast Web Vuln Scanner** | Performs fast CVE lookups and checks for potential CORS misconfigurations and exposure of critical web resources, with `y/N` pivoting into **Shodan Host Recon**. |
 
 ### 4. Metadata & File Forensics
 
@@ -147,81 +179,12 @@ Local file analysis for extracting information that may not be immediately visib
 
 ## Module Documentation
 
-Short per-module docs — purpose, inputs, example output, and any API keys
-needed — live in [`docs/`](docs/README.md). Covered so far:
+Short per-module docs, covering purpose, inputs, example output, and any API keys
+needed, live in [`docs/`](docs/README.md). Covered so far:
 
 - [Username Recon](docs/individual-username.md)
 - [IP Geolocation & ASN](docs/network-ip.md)
 - [Shodan Host Recon](docs/network-shodan.md)
-
----
-
-## Architecture
-
-BasedRecon follows a modular architecture in which reconnaissance capabilities are organized into independent modules and grouped by operational context.
-
-```text
-BasedRecon
-│
-├── Individual & Identity OSINT
-│   ├── Username Recon
-│   ├── Email Footprint
-│   ├── Phone Lookup
-│   └── GitHub Leaker
-│
-├── Corporate & Brand Intel
-│   ├── CNPJ Corporate
-│   ├── Corporate Identity
-│   ├── Admin Panel Search
-│   ├── ORG Dorks Generator
-│   ├── CMS & WAF Inspector
-│   └── Massive Complete Recon
-│
-├── Network & Infrastructure
-│   ├── Domain & Subdomains
-│   ├── Shodan Host Recon
-│   ├── IP Geolocation & ASN
-│   ├── BSSID / MAC Inspector
-│   └── Fast Web Vuln Scanner
-│
-├── Metadata & File Forensics
-│   └── File Metadata
-│
-└── Utilities
-    └── API Key Manager
-```
-
-## Installation
-
-### Requirements
-
-- Ruby 3.x or newer
-- Bundler
-- Linux, macOS, or Windows environment
-- Internet connection for online reconnaissance modules
-
-### Setup
-
-```bash
-git clone [https://github.com/iblamemateus/basedrecon.git](https://github.com/iblamemateus/basedrecon.git)
-cd basedrecon
-ruby install.rb (for automatic install)
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-+                                                                      +
-+  BasedRecon Install Dependencies                                     +
-+  Operational System: Windows                                         +
-+  Checking and installing missing dependencies.                       +
-+  Recommended Linux distributions:                                    +
-+      - Kali Linux                                                    +
-+      - Parrot Security OS                                            +
-+      - BlackArch Linux                                               +
-+      - Ubuntu                                                        +
-+                                                                      +
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-[*] Checking Ruby dependencies...
-```
-
 
 ---
 
@@ -246,9 +209,23 @@ ruby bin/basedrecon
 
 ---
 
-## Interactive Console (BSRConsole)
+## Interactive Console (`BSRConsole`)
 
-For faster workflows and rapid pivoting across modules, BasedRecon includes **BSRConsole** — a lightweight, Metasploit-style interactive shell. Your `TARGET` persists when switching modules, allowing you to chain multiple OSINT checks without re-entering inputs, and you can jump back into the Visual HUD at any time using `run menu`.
+For faster workflows and rapid pivoting across modules, BasedRecon includes **BSRConsole**, a lightweight, Metasploit-style interactive shell. Your `TARGET` persists when switching modules, allowing you to chain multiple OSINT checks without re-entering inputs, and you can jump back into the Visual HUD at any time using `run menu`.
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <img src="images/console01.png" alt="BSRConsole" width="100%">
+    </td>
+    <td align="center" width="33%">
+      <img src="images/console02.png" alt="BSRConsole" width="100%">
+    </td>
+    <td align="center" width="33%">
+      <img src="images/console03.png" alt="BSRConsole" width="100%">
+    </td>
+  </tr>
+</table>
 
 ### Launch
 
@@ -256,80 +233,77 @@ For faster workflows and rapid pivoting across modules, BasedRecon includes **BS
 ruby bin/basedrecon --console
 ```
 
-### Example Workflow (email module)
+### Module Pivoting & Output Clarity
+
+Recon rarely stops at a single module. BSRConsole supports **interactive module chaining**: when a module finishes and a natural next step exists, it asks before moving on. Every pivot is a `y/N` prompt, so nothing runs that you did not approve:
+
+- **Username Recon** pivots into **GitHub Leaker** and **Email Footprint** when a profile or address surfaces.
+- **Domain & Subdomains** ends with **target selection** across the main domain and every discovered subdomain, then offers to pivot the selected target into **CMS & WAF Technology Inspector**, **Fast Web Vuln Scanner** (with the target rewritten to a full `https://` URL), and **Shodan Host Recon**.
+
+Output clarity is handled by **`UiFormat`**, the shared formatting layer used across modules. It keeps results readable during long runs with two rules: concise explanatory hints printed under key findings and sections, so a raw value is never left without context, and high-contrast highlighting reserved for critical findings or errors, so what matters stands out the moment it appears.
+
+### Example: Domain Pivoting
 
 ```text
-[*] Console mode. Type 'help' for commands or 'run menu' for the visual HUD.
+basedrecon (network) [target domain (e.g. company.com)]> juice-shop.herokuapp.com
 
-basedrecon > use 2
-[*] Loaded module: individual/email
-basedrecon (individual/email) > set target example123@gmail.com
-TARGET => example123@gmail.com
-basedrecon (individual/email) > run
+[*] Starting Domain Recon for: juice-shop.herokuapp.com
+    ↳ Enumerates core DNS records and passive subdomains before pivoting into web/network modules.
 
-[*] Starting Email Footprint for: example123@gmail.com...
+[1/2] - DNS RECORDS
+    ↳ Network baseline: shows where the host resolves along with mail and security policies.
+[+] IPv4 (A)     : 75.2.17.243, 166.117.24.213, 166.117.220.134, 166.117.223.131
+    ↳ Primary IPv4 addresses; multiple IPs often indicate a CDN, load balancer, or Anycast.
 
- - [1/4] DOMAIN & MAIL SERVERS (MX)
-[+] Mail Server : alt4.gmail-smtp-in.l.google.com (Priority: 40)
-[+] Mail Server : alt2.gmail-smtp-in.l.google.com (Priority: 20)
-[+] Mail Server : gmail-smtp-in.l.google.com (Priority: 5)
-[+] Mail Server : alt3.gmail-smtp-in.l.google.com (Priority: 30)
-[+] Mail Server : alt1.gmail-smtp-in.l.google.com (Priority: 10)
+[2/2] - SUBDOMAINS
+    ↳ Subdomains gathered from passive sources (crt.sh and HackerTarget); useful secondary targets.
+[!] No subdomains found (all sources responded).
 
- - [2/4] REGISTERED ACCOUNTS (HOLEHE)
-[*] Probing public endpoints via holehe...
-[+] Registered  : any.do
-[+] Registered  : freelancer.com
-[+] Registered  : lastpass.com
-[+] Registered  : spotify.com
-[+] Registered  : twitter.com
-[+] Registered  : vrbo.com
-[+] Registered  : xvideos.com
-[+] Total Hits  : 7 platforms
+[?] Pivot options available for juice-shop.herokuapp.com:
+    ↳ WebInspector = headers/WAF/CMS | VulnSpider = exposures/CORS/CVEs | ShodanHost = ports/services.
+[>] Pivot to WebInspector (juice-shop.herokuapp.com)? [y/N]: y
 
- - [3/4] GITHUB COMMIT LEAKS
-[+] Real Name   : nithin
-[+] GitHub User : https://github.com/Balinating
-[+] Sample Repo : https://github.com/nithinkumars639-cloud/git-bash1
-[+] Total Hits  : 62 commits found
+[*] Pivoting to WebInspector for: juice-shop.herokuapp.com
 
- - [4/4] DATA BREACHES (XposedOrNot)
-[!] Exposure    : Found in 93 data breaches
-[!] Risk Level  : [High]
-[!] Leaked Data : Email addresses, Names, Passwords, Dates of birth, Device information, Genders, IP addresses, Phone numbers, Physical addresses, Geographic locations, Usernames, Browsers, Profile photos, Social media profiles
+[*] Inspecting https://juice-shop.herokuapp.com...
 
-[*] Breach Breakdown:
-    [?] Found 93 breaches. List all of them? [y/N]: y
-    -> Last.fm                  (password level: Easy To Crack)
-    -> Dropbox                  (password level: Hard To Crack)
-    -> Adobe                    (password level: Easy To Crack)
-    -> Imesh                    (password level: Easy To Crack)
-    -> WeHeartIt                (password level: Easy To Crack)
-    -> Bitly                    (password level: Hard To Crack)
-    -> ClearvoiceSurveys        (password level: Plaintext)
-    -> GoGames                  (password level: Easy To Crack)
-    -> R2games                  (password level: Easy To Crack)
-    -> Lifeboat                 (password level: Easy To Crack)
-    -> Funimation               (password level: Easy To Crack)
-    -> i-Dressup                (password level: Plaintext)
-    -> Wishbone                 (password level: Easy To Crack)
-    -> Digimon                  (no password leaked)
-    -> Leet                     (password level: Hard To Crack)
-    -> ExploitIN                (password level: Plaintext)
-    -> Dailymotion              (password level: Hard To Crack)
-    -> ModernBusinessSolutions  (no password leaked)
-    -> CashCrate                (password level: Plaintext)
-    -> SubaGames                (password level: Easy To Crack)
-    -> FashionFantasyGame       (password level: Easy To Crack)
-    -> Livejournal              (password level: Plaintext)
-    -> 1.4BillionRecords        (no password leaked)
-    -> Edmodo                   (password level: Hard To Crack)
-    -> MyHeritage               (password level: Easy To Crack)
-    -> Chegg                    (password level: Easy To Crack)
-    -> MyFitnessPal             (password level: Easy To Crack)
-    -> Houzz                    (no password leaked)
-    -> EyeEm                    (password level: Exposed)
-    -> ShareThis                (password level: Exposed)
+[1/3] WAF Detection
+[-] No known WAF detected.
+
+[2/3] CMS Detection
+[*] Detecting CMS for https://juice-shop.herokuapp.com:
+[-] Unknown CMS.
+
+[3/3] OWASP Headers
+[*] Checking OWASP Security Headers for https://juice-shop.herokuapp.com:
+[-] Strict-Transport-Security : Missing
+[-] Content-Security-Policy : Missing
+[+] X-Frame-Options : SAMEORIGIN
+[+] X-Content-Type-Options : nosniff
+[-] Referrer-Policy : Missing
+[+] Permissions-Policy : payment=(self)
+[!] Info Leak (server) : Heroku
+
+──────────────────────────────────────────────────────────────
+[>] Pivot to VulnSpider (https://juice-shop.herokuapp.com)? [y/N]: y
+
+[*] Pivoting to VulnSpider for: https://juice-shop.herokuapp.com
+
+[RAPID VULN MODE] Launching targeted exposure & CVE checks on juice-shop.herokuapp.com...
+
+[1/3] - SOFTWARE FINGERPRINT & CVE LOOKUP
+[+] Server Header   : Heroku
+[+] X-Powered-By    : Hidden
+
+[2/3] - CRITICAL FILE & ENDPOINT EXPOSURE
+[!] [INFO] Security Policy Disclosure  : https://juice-shop.herokuapp.com/.well-known/security.txt
+
+[3/3] - CORS MISCONFIGURATION CHECK
+[!] PERMISSIVE CORS    : Access-Control-Allow-Origin is set to wildcard (*)
+
+──────────────────────────────────────────────────────────────
+[>] Pivot to ShodanHost (juice-shop.herokuapp.com)? [y/N]: n
+--------------------------------------------------
 ```
 
 ### Console Commands

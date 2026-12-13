@@ -1,0 +1,15 @@
+                                      .::!!!!!!!:.
+     .!!!!!:.                        .:!!!!!!!!!!!!
+     ~~~~!!!!!!.                 .:!!!!!!!!!UWWW$$$
+         :$$NWX!!:           .:!!!!!!XUWW$$$$$$$$$P
+         $$$$$##WX!:      .<!!!!UW$$$$"  $$$$$$$$#
+         $$$$$  $$$UX   :!!UW$$$$$$$$$   4$$$$$*
+         ^$$$B  $$$$\     $$$$$$$$$$$$   d$$R"
+           "*$bd$$$$      '*$$$$$$$$$$$o+#"
+                """"          """""""
+
+        [        BASEDRECON CONSOLE                               ]
++ -- --=[ 16 OSINT/Forensic Modules Loaded                        ]=-- -- +
+       =[ Project URL https://github.com/iblamemateus/basedrecon  ]=
+
+

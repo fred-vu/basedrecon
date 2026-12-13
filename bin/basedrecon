@@ -6,7 +6,7 @@ require "based_recon"
 require "based_recon/console"
 
 TERMS_FILE     = File.expand_path("../.accept_terms", __dir__)
-VERSION        = "1.0.0"
+VERSION        = "1.0.2"
 DATA_DIR       = File.expand_path("../data", __dir__)
 DEFAULT_BANNER = File.join(DATA_DIR, "banner.txt")
 
@@ -58,7 +58,7 @@ when *%w[-h --help help -help --h h option usage options]
   banner = File.exist?(DEFAULT_BANNER) ? "\e[92m#{File.read(DEFAULT_BANNER, encoding: 'UTF-8')}\e[0m\n" : ""
   puts <<~HELP
 #{banner}
-    BasedRecon v#{VERSION} - Modular OSINT, attack surface mapping, and digital forensics framework.
+BasedRecon v#{VERSION} - Modular OSINT, attack surface mapping, and digital forensics toolkit.
     Launches an interactive HUD interface when run without options.
 
     Usage:
@@ -72,28 +72,29 @@ when *%w[-h --help help -help --h h option usage options]
     Capabilities & Modules:
 
       [1. Individual & Identity OSINT]
-        Username Recon          Multi-threaded profile enumeration across 75+ social networks.
-        Email Footprint         Checks known data breaches, Gravatar, GitHub, and PGP keyservers.
-        Phone Lookup            Offline ITU-T carrier/region parsing, VoIP/burner detection, and spam DBs.
-        GitHub Commit Leaker    Extracts real author names and hidden emails from public push events.
-        Academic & Doc Dorker   Targeted OSINT dorks for Lattes, Gov, Courts, and open directories.
+        individual/username     Multi-threaded profile enumeration across social platforms (UsernameFinder).
+        individual/email        Checks data breaches, Gravatar, GitHub, and public footprints (EmailFootprint).
+        individual/phone        Extracts carrier/region info, risk signals, and dorks (PhoneLookup).
+        individual/github       Extracts profile, orgs, repos, gists, SSH keys, and commit emails (Github).
 
       [2. Corporate & Brand Intelligence]
-        Massive OSINT Module    Auto-Chaining orchestrator with live Puma web server HTML report.
-        Corporate Identity      Official RDAP JSON queries, DMARC spoofing audits, and M365 Tenant IDs.
-        CNPJ Corporate (BR)     Official company status, share capital, contacts, and Board of Partners.
-        Cloud Bucket Hunter     Permutation scanner for open/protected AWS S3 and GCP buckets.
-        Wayback Archive         Hunts forgotten or deleted files (.pdf, .xlsx, .env, .sql) via CDX API.
+        corporate/cnpj          Official BR company status, share capital, and partners/QSA (CNPJRecon).
+        corporate/identity      Official RDAP owner/registry data and DMARC policy (CorporateIdentity).
+        corporate/adminpanel    Searches admin panels using quick or complete wordlists (AdminFinder).
+        corporate/dork          Interactive TTY selector for organization search dorks (DorksTemplates).
+        corporate/massive       Auto-chaining recon pipeline + local Puma HTML report server (MassiveRecon).
 
-      [3. Network, Web & Attack Surface]
-        Domain & Subdomains     Maps DNS records alongside passive subdomain discovery (crt.sh).
-        Vuln & Exposure Sniper  Checks for exposed .env/.git, CORS flaws, and banner-to-CVE lookup.
-        Web & SSL Inspector     Direct TLS handshake on port 443 for SANs, WAF/CDN, and OWASP headers.
-        Shodan + Nmap           Enumerates open ports, CPEs, and CVEs with optional active Nmap hook.
-        IP & BSSID Geolocation  Maps physical coordinates, BGP ASN details, and Wi-Fi router MACs.
+      [3. Network & Infrastructure]
+        network/domain          Maps DNS records (A, MX, NS, SPF/TXT) and subdomains (DomainRecon).
+        network/shodan          Enumerates open ports, services, CPEs, CVEs, and scan hooks (ShodanHost).
+        network/web             CMS & WAF/CDN detection and OWASP security headers (WebInspector).
+        network/ip              Extracts physical coordinates, ISP, and BGP ASN details (IPGeolocate).
+        network/bssid           Identifies hardware vendor (OUI) and MAC properties from BSSID (BssidTracker).
+        network/vuln            Fast CVE lookup, CORS checks, and critical file exposure (VulnSpider).
 
-      [4. Forensics & Utilities]
-        File Metadata           Extracts hidden EXIF data, device signatures, and GPS coordinates.
+      [4. Metadata, Forensics & Utilities]
+        forensics/metadata      Extracts hidden EXIF, author, and GPS metadata from local files (Metadata).
+        utils/apikeys           Configure optional third-party API keys such as Shodan (ApiKeyManager).
   HELP
   exit
 end
