@@ -1,12 +1,12 @@
 <div align="center">
   <img src="basedrecon_logo.png" alt="BasedRecon Logo" width="420" />
 
-  <h3>Modular OSINT Toolkit, Attack Surface Mapping & Digital Forensics Suite</h3>
+  <h3>Modular OSINT Toolkit & Attack Surface Mapping</h3>
 
   <p>
     <img src="https://img.shields.io/badge/Ruby-3.x-CC342D?style=flat-square&logo=ruby&logoColor=white" alt="Ruby" />
     <img src="https://img.shields.io/badge/Version-1.0.2-00C853?style=flat-square" alt="Version" />
-    <img src="https://img.shields.io/badge/Modules-16%20OSINT%20%2F%20Forensics-1F2937?style=flat-square" alt="Modules" />
+    <img src="https://img.shields.io/badge/Modules-16%20OSINT%20%2F%20Recon-1F2937?style=flat-square" alt="Modules" />
     <img src="https://img.shields.io/badge/Interface-Visual%20HUD%20%2B%20BSRConsole-00C853?style=flat-square" alt="Interface" />
   </p>
 
@@ -21,13 +21,13 @@
 
 ## Overview
 
-**BasedRecon** is a Ruby-based OSINT toolkit for attack surface mapping and digital forensics, built for Red Teamers, threat analysts, and security researchers. Designed around a lightweight CLI architecture, it combines **16 specialized modules** across individual intelligence, corporate reconnaissance, network/infrastructure discovery, web inspection, and file metadata forensics.
+**BasedRecon** is a Ruby-based OSINT toolkit for attack surface mapping, built for Red Teamers, threat analysts, and security researchers. Designed around a lightweight CLI architecture, it combines **16 specialized modules** across individual intelligence, corporate reconnaissance, network/infrastructure discovery, web inspection, and local file metadata analysis.
 
 It can be operated via a structured **Visual HUD Menu** (default) or switched on the fly to **BSRConsole**, an interactive Metasploit-style shell. Rather than relying on a single reconnaissance technique, BasedRecon combines multiple intelligence sources, public databases, search engines, DNS records, and technical inspection modules to build a broader picture of its targets.
 
 ## Live HTML Reports
 
-The Massive Complete Recon module orchestrates multiple reconnaissance operations and generates a local, interactive HTML report with PDF export (`127.0.0.1:4444`).
+The Massive Complete Recon module orchestrates multiple reconnaissance operations and generates a local, interactive HTML report (`127.0.0.1:4444`) with PDF export via the browser's print dialog.
 
 <p align="center">
   <img src="images/report.png" alt="BasedRecon HTML Report" width="100%">
@@ -106,11 +106,11 @@ ruby install.rb
 
 ### External Dependencies
 
-BasedRecon runs out of the box for most passive OSINT checks, but installing the tools below unlocks full forensics and active reconnaissance capabilities:
+BasedRecon runs out of the box for most passive OSINT checks, but installing the tools below unlocks metadata extraction and active reconnaissance capabilities:
 
 | Dependency | Purpose |
 | :--- | :--- |
-| **`exiftool`** | Required by the **File Metadata** forensics module (`forensics/metadata`) to extract EXIF, author, device, and GPS data |
+| **`exiftool`** | Required by the **File Metadata** module (`forensics/metadata`) to extract EXIF, author, device, and GPS data |
 | **`nmap`** | Enables optional active port & service scanning hooks inside **Shodan Host Recon** (`network/shodan`) |
 | **`holehe`** | Checks whether an email address is registered on more than 120 websites and online services, without sending notifications to the target email address (`individual/email`) |
 | **Notice** | The `install.rb` installation file installs the dependencies by default. However, in the event of any discrepancies, manual installation is required (not mandatory, but recommended). |
@@ -133,7 +133,7 @@ Tools for discovering publicly available information associated with individuals
 | Module | Description |
 | :--- | :--- |
 | **Username Recon** | Searches across 70+ major social networks and online platforms to identify profiles associated with a username. On a hit, offers interactive `y/N` pivoting into **GitHub Leaker** and **Email Footprint** to keep digging from the same identity. |
-| **Email Footprint** | Checks known data breaches with Password Level, Gravatar profiles, GitHub associations, and public PGP keyservers. |
+| **Email Footprint** | Maps the domain's mail servers via MX records, checks registered accounts on 120+ sites with `holehe`, surfaces public GitHub commits associated with the address, and checks known data breaches via XposedOrNot, including password-exposure risk levels per breach. |
 | **Phone Lookup** | Extracts carrier and regional information, evaluates VoIP/burner indicators, checks public spam databases, and generates targeted Google Dorks. |
 | **GitHub Leaker** | Analyzes public GitHub push events to extract commit author identities and email addresses from commit metadata, with `y/N` pivoting into **Email Footprint** when an address surfaces. |
 
@@ -162,9 +162,9 @@ Network discovery and infrastructure intelligence for mapping domains, identifyi
 | **BSSID / MAC Inspector** | Analyzes BSSID/MAC addresses to identify hardware manufacturers through OUI lookup and inspect address properties. |
 | **Fast Web Vuln Scanner** | Performs fast CVE lookups and checks for potential CORS misconfigurations and exposure of critical web resources, with `y/N` pivoting into **Shodan Host Recon**. |
 
-### 4. Metadata & File Forensics
+### 4. File Metadata Analysis
 
-Local file analysis for extracting information that may not be immediately visible to the user.
+Local file analysis for extracting information that may not be immediately visible to the user, powered by ExifTool.
 
 | Module | Description |
 | :--- | :--- |
@@ -311,7 +311,7 @@ basedrecon (network) [target domain (e.g. company.com)]> juice-shop.herokuapp.co
 
 | Command | Description |
 | :--- | :--- |
-| `modules` | Lists all 16 OSINT & forensics modules with index numbers |
+| `modules` | Lists all 16 OSINT & recon modules with index numbers |
 | `use <path \| #>` | Loads a module by path (e.g., `individual/github`) or index (e.g., `use 4`) |
 | `set TARGET <value>` | Sets the target value (kept across module switches) |
 | `options` | Displays the loaded module, current `TARGET`, and expected input format |
