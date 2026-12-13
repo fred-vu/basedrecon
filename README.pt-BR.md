@@ -34,35 +34,37 @@ O módulo Massive Complete Recon orquestra múltiplas operações de reconhecime
 </p>
 
 ## Demonstração dos Módulos
-
 <table align="center">
   <tr>
     <td align="center" width="50%">
-      <img src="images/example01.png" alt="OSINT Individual" width="100%">
+      <img src="images/example01.png" alt="Individual OSINT" width="100%">
     </td>
     <td align="center" width="50%">
-      <img src="images/example02.png" alt="Reconhecimento Corporativo" width="100%">
+      <img src="images/example02.png" alt="Corporate Recon" width="100%">
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="images/example03.png" alt="Reconhecimento de Rede" width="100%">
+      <img src="images/example03.png" alt="Network Recon" width="100%">
     </td>
     <td align="center" width="50%">
-      <img src="images/example04.png" alt="Módulo de Recon" width="100%">
+      <img src="images/example04.png" alt="Recon Module" width="100%">
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="images/example05.png" alt="Módulo de Recon" width="100%">
+      <img src="images/example05.png" alt="Recon Module" width="100%">
     </td>
     <td align="center" width="50%">
-      <img src="images/example06.png" alt="Módulo de Recon" width="100%">
+      <img src="images/example06.png" alt="Recon Module" width="100%">
     </td>
   </tr>
   <tr>
-    <td align="center" colspan="2">
-      <img src="images/example07.png" alt="Módulo de Recon" width="50%">
+    <td align="center" width="50%">
+      <img src="images/example07.png" alt="Recon Module" width="100%">
+    </td>
+    <td align="center" width="50%">
+      <img src="images/example08.png" alt="Recon Module" width="100%">
     </td>
   </tr>
 </table>
